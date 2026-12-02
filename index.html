@@ -1,282 +1,344 @@
 <!DOCTYPE html>
-<html lang = "fr">
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> Nereides </title>
+        <title>Nereides</title>
         <link rel="stylesheet" href="style.css">
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body>
         <img src="logo_sans_fond.PNG" alt="Logo Nereides" class="logo-top-right">
         <h1>Tableau de bord</h1>
+        <div class="barre-telemetrie">
+            <div class="statut-liaison">
+                <span id="voyant-connexion" class="voyant voyant-actif"></span>
+                <span id="texte-connexion">En direct (0 s)</span>
+            </div>
+            <button id="btn-pause" class="bouton-pause" onclick="basculerPause()">⏸ Pause</button>
+        </div>
 
-        
+        <!-- NAVIGATION -->
         <section class="categorie">
             <h2>Navigation</h2>
-            <div class = "position-elements">
-            <!-- vitesse -->
+            <div class="position-elements">
                 <a href="#popup-vitesse" class="carte-lien">
                     <div class="vitesse">
-                        <h3> vitesse bateau</h3>
-                        <p class="chiffre-vitesse">--<span class="unite"> km/h</span></p>
+                        <h3>vitesse bateau</h3>
+                        <p class="chiffre-vitesse"><span id="val-vitesse">--</span><span class="unite"> km/h</span></p>
                     </div>
                 </a>
-                     
+                <a href="#popup-autonomie" class="carte-lien">
+                    <div class="vitesse">
+                        <h3>autonomie estimée</h3>
+                        <p class="chiffre-autonomie"><span id="val-autonomie">--</span><span class="unite"> min</span></p>
+                    </div>
+                </a>
             </div>
         </section>
 
+        <!-- BATTERIE -->
         <section class="categorie">
             <h2>Batterie</h2>
-            <div class = "position-elements">
-                
-                <a href="#popup-batterie1" class="carte-lien">      
-                    <!-- batterie  chargement -->
-                    <div class="batterie ">
-                        <h3> pourcentage batterie 1</h3>
-                        <p class="chiffre-batterie1">--<span class="unite"> %</span></p>
+            <div class="position-elements">
+                <a href="#popup-batterie1" class="carte-lien">
+                    <div class="batterie">
+                        <h3>pourcentage batterie 1</h3>
+                        <p class="chiffre-batterie1"><span id="val-bat1">--</span><span class="unite"> %</span></p>
                     </div>
                 </a>
                 <a href="#popup-batterie2" class="carte-lien">
-                    <div class="batterie ">
-                        <h3> pourcentage batterie 2</h3>
-                        <p class="chiffre-batterie2">--<span class="unite"> %</span></p>
-                    </div> 
-                </a>      
-
-                <!-- batterie  courant  -->
+                    <div class="batterie">
+                        <h3>pourcentage batterie 2</h3>
+                        <p class="chiffre-batterie2"><span id="val-bat2">--</span><span class="unite"> %</span></p>
+                    </div>
+                </a>
                 <a href="#popup-courantb1" class="carte-lien">
-                    <div class="batterie ">
-                        <h3> batterie 1 courant </h3>
-                        <p class="chiffre-courant1">--<span class="unite"> A</span></p>
+                    <div class="batterie">
+                        <h3>batterie 1 courant</h3>
+                        <p class="chiffre-courant1"><span id="val-courant1">--</span><span class="unite"> A</span></p>
                     </div>
                 </a>
-
                 <a href="#popup-courantb2" class="carte-lien">
-                    <div class="batterie ">
-                        <h3> batterie 2 courant </h3>
-                        <p class="chiffre-courant2">--<span class="unite"> A</span></p>
+                    <div class="batterie">
+                        <h3>batterie 2 courant</h3>
+                        <p class="chiffre-courant2"><span id="val-courant2">--</span><span class="unite"> A</span></p>
                     </div>
                 </a>
-
-                <!-- batterie  température  -->
                 <a href="#popup-temperatureb1" class="carte-lien">
-                    <div class="batterie ">
-                        <h3> batterie 1 température </h3>
-                        <p class="chiffre-temperature1">--<span class="unite"> °C</span></p>
+                    <div class="batterie">
+                        <h3>batterie 1 température</h3>
+                        <p class="chiffre-temperature1"><span id="val-temp1">--</span><span class="unite"> °C</span></p>
                     </div>
                 </a>
-
                 <a href="#popup-temperatureb2" class="carte-lien">
-                    <div class="batterie ">
-                        <h3> batterie 2 température </h3>
-                        <p class="chiffre-temperature2">--<span class="unite"> °C</span></p>
+                    <div class="batterie">
+                        <h3>batterie 2 température</h3>
+                        <p class="chiffre-temperature2"><span id="val-temp2">--</span><span class="unite"> °C</span></p>
                     </div>
-                </a> 
+                </a>
             </div>
-        </section> 
-        
-        
+        </section>
+
+        <!-- CM -->
         <section class="categorie">
             <h2>CM</h2>
-            <div class = "position-elements">
-             <!-- CM  information  -->
+            <div class="position-elements">
                 <a href="#popup-temperatureCM" class="carte-lien">
-                    <div class="CM ">
-                        <h3> CM température </h3>
-                        <p class="chiffre-temperatureCM">--<span class="unite"> °C</span></p>
+                    <div class="CM">
+                        <h3>CM température</h3>
+                        <p class="chiffre-temperatureCM"><span id="val-tempCM">--</span><span class="unite"> °C</span></p>
                     </div>
                 </a>
-
                 <a href="#popup-courantCM" class="carte-lien">
-                    <div class="CM ">
-                        <h3> CM courant </h3>
-                        <p class="chiffre-courantCM">--<span class="unite"> A</span></p>
+                    <div class="CM">
+                        <h3>CM courant</h3>
+                        <p class="chiffre-courantCM"><span id="val-courantCM">--</span><span class="unite"> A</span></p>
                     </div>
                 </a>
-
                 <a href="#popup-puissanceCM" class="carte-lien">
-                    <div class="CM ">
-                        <h3> CM puissance </h3>
-                        <p class="chiffre-puissanceCM">--<span class="unite"> W</span></p>
+                    <div class="CM">
+                        <h3>CM puissance</h3>
+                        <p class="chiffre-puissanceCM"><span id="val-puissanceCM">--</span><span class="unite"> W</span></p>
                     </div>
-                </a> 
-            </div> 
-        </section>
-
-        <section class="categorie">
-            <h2>Panneaux solaires</h2>
-            <div class = "position-elements">
-             <!-- panneaux solaires information  -->
-                <a href="#popup-temperaturePS" class="carte-lien">
-                    <div class="PS ">
-                        <h3> Panneau solaire température </h3>
-                        <p class="chiffre-temperaturePS">--<span class="unite"> °C</span></p>
+                </a>
+                <a href="#popup-tensionCM" class="carte-lien">
+                    <div class="CM">
+                        <h3>CM tension bus DC</h3>
+                        <p class="chiffre-tensionCM"><span id="val-tensionCM">--</span><span class="unite"> V</span></p>
                     </div>
                 </a>
             </div>
         </section>
+
+        <!-- PANNEAUX SOLAIRES -->
+        <section class="categorie">
+            <h2>Panneaux solaires</h2>
+            <div class="position-elements">
+                <a href="#popup-temperaturePS" class="carte-lien">
+                    <div class="PS">
+                        <h3>Panneau solaire température</h3>
+                        <p class="chiffre-temperaturePS"><span id="val-tempPS">--</span><span class="unite"> °C</span></p>
+                    </div>
+                </a>
+                <a href="#popup-puissancePS" class="carte-lien">
+                    <div class="PS">
+                        <h3>Panneau solaire puissance</h3>
+                        <p class="chiffre-puissancePS"><span id="val-puissancePS">--</span><span class="unite"> W</span></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- TABLEAU ÉTATS SYSTÈME (emDrive L30B & Throttle) -->
+        <section class="categorie">
+            <h2>États Système</h2>
+            <div class="position-elements">
+                <div class="carte-tableau">
+                    <table class="tableau-etats">
+                        <thead>
+                            <tr>
+                                <th>Composant</th>
+                                <th>Paramètre</th>
+                                <th>État / Valeur</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="4" class="composant-nom">Contrôleur moteur</td>
+                                <td>État machine</td>
+                                <td id="cm-etat-dsp" class="valeur-etat">--</td>
+                                <td><span id="badge-cm-etat" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td>Régime moteur</td>
+                                <td id="cm-rpm" class="valeur-etat">-- tr/min</td>
+                                <td><span id="badge-cm-rpm" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td>Défaut</td>
+                                <td id="cm-fault" class="valeur-etat">--</td>
+                                <td><span id="badge-cm-fault" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tension Bus DC</td>
+                                <td id="cm-tension-tab" class="valeur-etat">-- V</td>
+                                <td><span id="badge-cm-tension" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3" class="composant-nom">Throttle App</td>
+                                <td>Direction</td>
+                                <td id="throttle-dir" class="valeur-etat">--</td>
+                                <td><span id="badge-throttle-dir" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td>Kill Cord</td>
+                                <td id="throttle-killcord" class="valeur-etat">--</td>
+                                <td><span id="badge-throttle-killcord" class="badge badge-neutre">--</span></td>
+                            </tr>
+                            <tr>
+                                <td>Arrêt d'urgence</td>
+                                <td id="throttle-estop" class="valeur-etat">--</td>
+                                <td><span id="badge-throttle-estop" class="badge badge-neutre">--</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- POPUPS GRAPHIQUES -->
         <div id="popup-vitesse" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Vitesse </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-vitesse"></canvas>
-                    </div>                  
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Vitesse</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-vitesse"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
-
         <div id="popup-batterie1" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Pourcentage Batterie 1 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterie1"></canvas>
-                    </div><!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Pourcentage Batterie 1</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterie1"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-batterie2" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Pourcentage Batterie 2 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterie2"></canvas>
-                    </div>                  
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Pourcentage Batterie 2</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterie2"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-courantb1" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Courant Batterie 1 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterieC1"></canvas>
-                    </div>                   
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Courant Batterie 1</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterieC1"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-courantb2" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Courant Batterie 2 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterieC2"></canvas>
-                    </div>                    
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Courant Batterie 2</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterieC2"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-temperatureb1" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Température Batterie 1 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterieT1"></canvas>
-                    </div>                   
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Température Batterie 1</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterieT1"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-temperatureb2" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Température Batterie 2 </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-batterieT2"></canvas>
-                    </div>                     
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Température Batterie 2</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-batterieT2"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-temperatureCM" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Température CM </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-CMT"></canvas>
-                    </div>                     
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Température CM</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-CMT"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-courantCM" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Courant CM </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-CMC"></canvas>
-                    </div>                     
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Courant CM</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-CMC"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
         <div id="popup-puissanceCM" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Puissance CM </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-CMP"></canvas>
-                    </div>                     
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Puissance CM</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-CMP"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
+        </div>
+        <div id="popup-tensionCM" class="plein-ecran-fond">
+            <a href="#" class="fermer-au-clic">
+                <div class="boite-graphique-large">
+                    <h2>Graphique Tension Bus DC (CM)</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-CMV"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
+                </div>
+            </a>
         </div>
         <div id="popup-temperaturePS" class="plein-ecran-fond">
             <a href="#" class="fermer-au-clic">
                 <div class="boite-graphique-large">
-                    <h2>Graphique Température PS </h2>
-                    <div style="flex-grow: 1; position: relative; width: 100%;">
-                        <canvas id="chart-PST"></canvas>
-                    </div>                     
-                            <!-- Indication pour fermer -->
-                    <p class="instruction-fermer">Cliquez à nouveau sur le bouton pour fermer</p>
+                    <h2>Graphique Température Panneaux Solaires</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-PST"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
                 </div>
-            </a>     
+            </a>
         </div>
-    
+        <div id="popup-puissancePS" class="plein-ecran-fond">
+            <a href="#" class="fermer-au-clic">
+                <div class="boite-graphique-large">
+                    <h2>Graphique Puissance Panneaux Solaires</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-PSP"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
+                </div>
+            </a>
+        </div>
+        <div id="popup-autonomie" class="plein-ecran-fond">
+            <a href="#" class="fermer-au-clic">
+                <div class="boite-graphique-large">
+                    <h2>Graphique Autonomie Estimée</h2>
+                    <div style="flex-grow: 1; position: relative; width: 100%;"><canvas id="chart-autonomie"></canvas></div>
+                    <p class="instruction-fermer">Cliquez n'importe où pour fermer</p>
+                </div>
+            </a>
+        </div>
+
         <script>
-            // 1. Fonction qui génère X valeurs aléatoires entre une valeur min et max
-            function genererDonneesAleatoires(nombre, min, max) {
-                let donnees = [];
-                for (let i = 0; i < nombre; i++) {
-                    donnees.push((Math.random() * (max - min) + min).toFixed(1));
-                }
-                return donnees;
-            }
+            // Stockage de toutes les instances Chart.js pour les mettre à jour en direct
+            const graphiques = {};
+            const MAX_POINTS = 150; // Nombre de points visibles en temps réel sur chaque graphe
+            const CAPACITE_TOTALE_WH = 5000; // Capacité totale des 2 batteries (à ajuster selon vos specs)
 
-            // 2. Faux repères de temps pour l'axe X
-            const heures = ['12:00', '12:05', '12:10', '12:15', '12:20', '12:25', '12:30', '12:35', '12:40', '12:45'];
-
-            // 3. Fonction réutilisable pour dessiner un graphique
-            function creerGraphique(idCanvas, label, minVal, maxVal) {
+            // 1. Création d'un graphique vide prêt pour le temps réel
+            function creerGraphiqueTempsReel(idCanvas, label) {
                 const ctx = document.getElementById(idCanvas);
                 if (!ctx) return;
 
-                new Chart(ctx, {
+                graphiques[idCanvas] = new Chart(ctx, {
                     type: 'line',
                     data: {
-                        labels: heures,
+                        labels: [],
                         datasets: [{
                             label: label,
-                            data: genererDonneesAleatoires(10, minVal, maxVal),
+                            data: [],
                             borderColor: '#ffffff',
                             backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                            borderWidth: 3,
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            pointHoverRadius: 5,
                             tension: 0.3,
                             fill: true
                         }]
@@ -284,33 +346,243 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        animation: { duration: 300 },
                         plugins: {
                             legend: { labels: { color: '#ffffff', font: { size: 14 } } }
                         },
                         scales: {
-                            x: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.2)' } },
-                            y: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.2)' } }
+                            x: { 
+                                ticks: { color: '#ffffff', maxTicksLimit: 10 }, 
+                                grid: { color: 'rgba(255, 255, 255, 0.2)' } 
+                            },
+                            y: { 
+                                ticks: { color: '#ffffff' }, 
+                                grid: { color: 'rgba(255, 255, 255, 0.2)' } 
+                            }
                         }
                     }
                 });
             }
 
-            // 4. Initialisation des graphiques dès que la page est chargée
-            window.addEventListener('DOMContentLoaded', () => {
-                creerGraphique('chart-vitesse', 'Vitesse (km/h)', 10, 35);
-                creerGraphique('chart-batterie1', 'Batterie 1 (%)', 50, 100);
-                creerGraphique('chart-batterie2', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-batterieC1', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-batterieC2', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-batterieT1', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-batterieT2', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-CMC', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-CMP', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-CMT', 'Batterie 2 (%)', 40, 95);
-                creerGraphique('chart-PST', 'Batterie 2 (%)', 40, 95);
+            // 2. Ajout d'un point sur un graphique existant
+            function ajouterPointGraphique(idCanvas, horodatage, valeur) {
+                const chart = graphiques[idCanvas];
+                if (!chart) return;
 
+                chart.data.labels.push(horodatage);
+                chart.data.datasets[0].data.push(valeur);
+
+                if (chart.data.labels.length > MAX_POINTS) {
+                    chart.data.labels.shift();
+                    chart.data.datasets[0].data.shift();
+                }
+                chart.update('none');
+            }
+
+            // 3. Mise à jour d'une ligne du tableau d'états
+            function majLigneTableau(idTexte, texte, idBadge, texteBadge, typeBadge) {
+                const elTexte = document.getElementById(idTexte);
+                const elBadge = document.getElementById(idBadge);
+                if (elTexte) elTexte.textContent = texte;
+                if (elBadge) {
+                    elBadge.textContent = texteBadge;
+                    elBadge.className = 'badge ' + typeBadge;
+                }
+            }
+
+            // Variables d'état pour la liaison et la pause
+            let estEnPause = false;
+            let derniereReception = Date.now();
+
+            // Bascule entre Pause et Temps réel
+            function basculerPause() {
+                estEnPause = !estEnPause;
+                const btn = document.getElementById('btn-pause');
+                if (estEnPause) {
+                    btn.textContent = '▶ Reprendre';
+                    btn.classList.add('en-pause');
+                } else {
+                    btn.textContent = '⏸ Pause';
+                    btn.classList.remove('en-pause');
+                    derniereReception = Date.now();
+                }
+                actualiserAffichageLiaison();
+            }
+
+            // Met à jour le voyant et le compteur de secondes chaque seconde
+            function actualiserAffichageLiaison() {
+                const voyant = document.getElementById('voyant-connexion');
+                const texte = document.getElementById('texte-connexion');
+                if (!voyant || !texte) return;
+
+                if (estEnPause) {
+                    voyant.className = 'voyant voyant-pause';
+                    texte.textContent = 'Affichage figé (Pause)';
+                    return;
+                }
+
+                const secondesEcoulees = Math.floor((Date.now() - derniereReception) / 1000);
+
+                if (secondesEcoulees >= 5) {
+                    voyant.className = 'voyant voyant-perdu';
+                    texte.textContent = `Signal perdu (${secondesEcoulees} s)`;
+                } else {
+                    voyant.className = 'voyant voyant-actif';
+                    texte.textContent = `En direct (${secondesEcoulees} s)`;
+                }
+            }
+
+            // Vérifie l'état de la liaison toutes les secondes
+            setInterval(actualiserAffichageLiaison, 1000);
+
+            // 4. FONCTION PRINCIPALE : Reçoit un objet de données et met à jour TOUT le dashboard
+            function mettreAJourTelemetrie(data) {
+                if (estEnPause) return;
+
+                // Enregistre l'instant de réception pour le voyant de liaison
+                derniereReception = Date.now();
+                actualiserAffichageLiaison();
+
+                const maintenant = new Date().toLocaleTimeString('fr-FR');
+
+                // Mise à jour des chiffres sur les cartes
+                document.getElementById('val-vitesse').textContent = data.vitesse;
+                document.getElementById('val-bat1').textContent = data.bat1;
+                document.getElementById('val-bat2').textContent = data.bat2;
+                document.getElementById('val-courant1').textContent = data.courant1;
+                document.getElementById('val-courant2').textContent = data.courant2;
+                document.getElementById('val-temp1').textContent = data.temp1;
+                document.getElementById('val-temp2').textContent = data.temp2;
+                document.getElementById('val-tempCM').textContent = data.tempCM;
+                document.getElementById('val-courantCM').textContent = data.courantCM;
+                document.getElementById('val-puissanceCM').textContent = data.puissanceCM;
+                document.getElementById('val-tempPS').textContent = data.tempPS;
+                document.getElementById('val-tensionCM').textContent = data.tensionCM;
+                document.getElementById('val-puissancePS').textContent = data.puissancePS;
+
+                // Calcul de l'autonomie estimée (en minutes)
+                const socMoyen = (data.bat1 + data.bat2) / 2;
+                const energieRestanteWh = CAPACITE_TOTALE_WH * (socMoyen / 100);
+                const puissanceNetteW = data.puissanceCM - data.puissancePS;
+
+                let autonomieMin;
+                if (puissanceNetteW <= 50) {
+                    autonomieMin = 999; 
+                } else {
+                    autonomieMin = Math.round((energieRestanteWh / puissanceNetteW) * 60);
+                }
+                document.getElementById('val-autonomie').textContent = autonomieMin === 999 ? '∞' : autonomieMin;
+
+                // Ajout des points dans tous les graphiques
+                ajouterPointGraphique('chart-vitesse', maintenant, data.vitesse);
+                ajouterPointGraphique('chart-batterie1', maintenant, data.bat1);
+                ajouterPointGraphique('chart-batterie2', maintenant, data.bat2);
+                ajouterPointGraphique('chart-batterieC1', maintenant, data.courant1);
+                ajouterPointGraphique('chart-batterieC2', maintenant, data.courant2);
+                ajouterPointGraphique('chart-batterieT1', maintenant, data.temp1);
+                ajouterPointGraphique('chart-batterieT2', maintenant, data.temp2);
+                ajouterPointGraphique('chart-CMT', maintenant, data.tempCM);
+                ajouterPointGraphique('chart-CMC', maintenant, data.courantCM);
+                ajouterPointGraphique('chart-CMP', maintenant, data.puissanceCM);
+                ajouterPointGraphique('chart-PST', maintenant, data.tempPS);
+                ajouterPointGraphique('chart-CMV', maintenant, data.tensionCM);
+                ajouterPointGraphique('chart-PSP', maintenant, data.puissancePS);
+                ajouterPointGraphique('chart-autonomie', maintenant, autonomieMin === 999 ? 120 : autonomieMin);
+
+                // Mise à jour du tableau d'états (emDrive L30B & Throttle)
+                majLigneTableau('cm-etat-dsp', data.cmEtat.texte, 'badge-cm-etat', data.cmEtat.badge, data.cmEtat.type);
+                majLigneTableau('cm-rpm', data.rpm + ' tr/min', 'badge-cm-rpm', data.rpm > 0 ? 'ROTATION' : 'ARRÊT', data.rpm > 0 ? 'badge-ok' : 'badge-neutre');
+                majLigneTableau('cm-fault', data.cmDefaut.texte, 'badge-cm-fault', data.cmDefaut.badge, data.cmDefaut.type);
+                majLigneTableau('throttle-dir', data.throttleDir.texte, 'badge-throttle-dir', data.throttleDir.badge, data.throttleDir.type);
+                majLigneTableau('throttle-killcord', data.killCord.texte, 'badge-throttle-killcord', data.killCord.badge, data.killCord.type);
+                majLigneTableau('throttle-estop', data.eStop.texte, 'badge-throttle-estop', data.eStop.badge, data.eStop.type);   
                 
+                // Alerte si tension trop haute ou trop basse (système 96 V)
+                let statutTension = { badge: 'OK', type: 'badge-ok' };
+                if (data.tensionCM < 85) {
+                    statutTension = { badge: 'BASSE', type: 'badge-alerte' };
+                } else if (data.tensionCM > 118) {
+                    statutTension = { badge: 'HAUTE', type: 'badge-erreur' };
+                }
+                majLigneTableau('cm-tension-tab', data.tensionCM + ' V', 'badge-cm-tension', statutTension.badge, statutTension.type);
+            }
+
+            // 5. GÉNÉRATEUR DE DONNÉES ALÉATOIRES
+            function rand(min, max, decimales = 1) {
+                return Number((Math.random() * (max - min) + min).toFixed(decimales));
+            }
+
+            function simulerDonnees() {
+                const throttle = Math.floor(Math.random() * 101); // 0 à 100 %
+                const enMarche = throttle > 5;
+                const courantCM = enMarche ? rand(20, 250, 1) : 0;
+                const tensionCM = rand(88.0, 108.0, 1); // Plage réaliste pour un système 96 V
+                const puissanceCM = Math.round(courantCM * tensionCM); 
+
+                // Simulation aléatoire de la direction si le bateau est en marche (80% avant, 20% arrière)
+                let directionObj;
+                if (!enMarche) {
+                    directionObj = { texte: 'Point mort', badge: 'N', type: 'badge-neutre' };
+                } else if (Math.random() > 0.2) {
+                    directionObj = { texte: 'Marche avant', badge: 'AV', type: 'badge-ok' };
+                } else {
+                    directionObj = { texte: 'Marche arrière', badge: 'AR', type: 'badge-arr' };
+                }
+
+                const donneesSimulees = {
+                    vitesse: enMarche ? rand(5, 32, 1) : 0,
+                    bat1: rand(75, 85, 1),
+                    bat2: rand(74, 84, 1),
+                    courant1: enMarche ? rand(10, 130, 1) : rand(0.5, 2, 1),
+                    courant2: enMarche ? rand(10, 130, 1) : rand(0.5, 2, 1),
+                    temp1: rand(26, 34, 1),
+                    temp2: rand(25, 33, 1),
+                    tempCM: rand(35, 65, 1),
+                    courantCM: courantCM,
+                    puissanceCM: puissanceCM,
+                    tempPS: rand(30, 48, 1),
+                    tensionCM: tensionCM,
+                    puissancePS: Math.round(rand(200, 1200, 0)),
+
+                    // États logiques
+                    rpm: enMarche ? Math.round(throttle * 35) : 0,
+                    throttlePos: throttle,
+                    cmEtat: enMarche
+                        ? { texte: 'Actif', badge: 'RUN', type: 'badge-ok' }
+                        : { texte: 'Prêt', badge: 'READY', type: 'badge-neutre' },
+                    cmDefaut: { texte: 'Aucun défaut (0x0000)', badge: 'OK', type: 'badge-ok' },
+                    throttleDir: directionObj,
+                    killCord: Math.random() > 0.15
+                        ? { texte: 'Attaché', badge: 'OK', type: 'badge-ok' }
+                        : { texte: 'Débranché', badge: 'COUPÉ', type: 'badge-erreur' },
+                    eStop: { texte: 'Relâché', badge: 'OK', type: 'badge-ok' }
+                };
+
+                mettreAJourTelemetrie(donneesSimulees);
+            }
+
+            // 6. Démarrage au chargement de la page
+            window.addEventListener('DOMContentLoaded', () => {
+                creerGraphiqueTempsReel('chart-vitesse', 'Vitesse (km/h)');
+                creerGraphiqueTempsReel('chart-batterie1', 'Batterie 1 (%)');
+                creerGraphiqueTempsReel('chart-batterie2', 'Batterie 2 (%)');
+                creerGraphiqueTempsReel('chart-batterieC1', 'Courant Batterie 1 (A)');
+                creerGraphiqueTempsReel('chart-batterieC2', 'Courant Batterie 2 (A)');
+                creerGraphiqueTempsReel('chart-batterieT1', 'Température Batterie 1 (°C)');
+                creerGraphiqueTempsReel('chart-batterieT2', 'Température Batterie 2 (°C)');
+                creerGraphiqueTempsReel('chart-CMT', 'Température CM (°C)');
+                creerGraphiqueTempsReel('chart-CMC', 'Courant CM (A)');
+                creerGraphiqueTempsReel('chart-CMP', 'Puissance CM (W)');
+                creerGraphiqueTempsReel('chart-PST', 'Température Panneaux Solaires (°C)');
+                creerGraphiqueTempsReel('chart-CMV', 'Tension Bus DC (V)');
+                creerGraphiqueTempsReel('chart-PSP', 'Puissance Panneaux Solaires (W)');
+                creerGraphiqueTempsReel('chart-autonomie', 'Autonomie Estimée (min)');
+
+                // Premier affichage immédiat, puis rafraîchissement toutes les 2 secondes
+                simulerDonnees();
+                setInterval(simulerDonnees, 2000);
             });
         </script>
     </body>
 </html>
+
