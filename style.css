@@ -255,3 +255,250 @@ h2 {
     color: #888;
     margin-top: 15px;
 }
+
+/* --- STYLE DU TABLEAU D'ÉTATS --- */
+.carte-tableau {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    width: 100%;
+    max-width: 980px; /* Aligne la largeur sur 3 cartes de 300px + espaces */
+    box-sizing: border-box;
+    overflow-x: auto; /* Permet le défilement horizontal sur petit écran */
+}
+
+.tableau-etats {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.tableau-etats th {
+    background-color: #2f825b;
+    color: #ffffff;
+    padding: 12px 15px;
+    font-weight: bold;
+}
+
+.tableau-etats td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.composant-nom {
+    font-weight: bold;
+    color: #2f825b !important;
+    background-color: #f7fbf9;
+    border-right: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.valeur-etat {
+    font-weight: bold;
+    color: #2f825b !important;
+}
+
+/* Badges de statut */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 55px;
+}
+
+.badge-ok {
+    background-color: #e6f4ea;
+    color: #1e7e34;
+    border: 1px solid #1e7e34;
+}
+
+.badge-alerte {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #856404;
+}
+
+.badge-erreur {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #721c24;
+}
+
+.badge-neutre {
+    background-color: #f0f0f0;
+    color: #666;
+    border: 1px solid #ccc;
+}
+
+/* --- STYLE DU TABLEAU D'ÉTATS --- */
+.carte-tableau {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    width: 100%;
+    max-width: 980px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.tableau-etats {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.tableau-etats th {
+    background-color: #2f825b;
+    color: #ffffff;
+    padding: 12px 15px;
+    font-weight: bold;
+}
+
+.tableau-etats td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.composant-nom {
+    font-weight: bold;
+    color: #2f825b !important;
+    background-color: #f7fbf9;
+    border-right: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.valeur-etat {
+    font-weight: bold;
+    color: #2f825b !important;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 55px;
+}
+
+.badge-ok {
+    background-color: #e6f4ea;
+    color: #1e7e34;
+    border: 1px solid #1e7e34;
+}
+
+.badge-alerte {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #856404;
+}
+
+.badge-erreur {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #721c24;
+}
+
+.badge-neutre {
+    background-color: #f0f0f0;
+    color: #666;
+    border: 1px solid #ccc;
+}
+
+.badge-arr {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #0c5460;
+}
+
+.chiffre-tensionCM {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2f825b;
+    text-align: left;
+}
+
+/* --- BARRE DE STATUT & BOUTON PAUSE (POSTE TERRE) --- */
+.barre-telemetrie {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 10px 20px;
+    margin: 0 auto 30px auto;
+    max-width: 450px;
+    color: #ffffff;
+}
+
+.statut-liaison {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.voyant {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.voyant-actif {
+    background-color: #2ecc71;
+    box-shadow: 0 0 8px #2ecc71;
+}
+
+.voyant-pause {
+    background-color: #f39c12;
+    box-shadow: 0 0 8px #f39c12;
+}
+
+.voyant-perdu {
+    background-color: #e74c3c;
+    box-shadow: 0 0 8px #e74c3c;
+}
+
+.bouton-pause {
+    background-color: #ffffff;
+    color: #2f825b;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.bouton-pause:hover {
+    background-color: #e6f4ea;
+}
+
+.bouton-pause:active {
+    transform: scale(0.97);
+}
+
+.bouton-pause.en-pause {
+    background-color: #f39c12;
+    color: #ffffff;
+}
+
+.chiffre-puissancePS, .chiffre-autonomie {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2f825b;
+    text-align: left;
+}
